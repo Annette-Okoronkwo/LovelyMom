@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lovette Carbonneaux - La Meilleure Maman</title>
+    
+    <!-- Google Fonts pour un style élégant et créatif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS pour le style rapide et responsive -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuration Tailwind pour intégrer nos polices -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'script': ['"Dancing Script"', 'cursive'],
+                        'sans': ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        'love-light': '#ffe4e6', /* rose-100 */
+                        'love-pink': '#f472b6', /* pink-400 */
+                        'love-dark-pink': '#be185d', /* pink-700 */
+                        'love-red': '#ef4444', /* red-500 */
+                        'love-dark-red': '#991b1b', /* red-800 */
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Styles personnalisés pour les animations de cœurs flottants */
+        body {
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #fff1f2 0%, #fce7f3 50%, #fee2e2 100%);
+            min-height: 100vh;
+        }
+
+        .floating-heart {
+            position: fixed;
+            bottom: -20px;
+            font-size: 1.5rem;
+            color: #ef4444; /* Rouge par défaut */
+            opacity: 0;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp 5s ease-in-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.5) rotate(0deg);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(-50vh) scale(1.2) rotate(20deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-110vh) scale(0.8) rotate(-20deg);
+                opacity: 0;
+            }
+        }
+
+        /* Effet Polaroid pour la galerie */
+        .polaroid {
+            background: white;
+            padding: 10px 10px 30px 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1), 0 6px 20px rgba(0,0,0,0.1);
+            transform: rotate(-3deg);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .polaroid:hover {
+            transform: scale(1.05) rotate(0deg);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2), 0 12px 40px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        .polaroid:nth-child(even) {
+            transform: rotate(4deg);
+        }
+
+        /* Bouton Magique */
+        .magic-btn {
+            background: linear-gradient(45deg, #f472b6, #ef4444);
+            background-size: 200% auto;
+            transition: 0.5s;
+        }
+        .magic-btn:hover {
+            background-position: right center;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 relative">
+
+    <!-- Container principal au-dessus des cœurs de fond -->
+    <div class="relative z-10 max-w-5xl mx-auto px-4 py-12 flex flex-col items-center">
+        
+        <!-- Section En-tête / Héro -->
+        <header class="text-center w-full mb-16 animate-fade-in-down">
+            <div class="inline-block p-4 bg-white/50 backdrop-blur-sm rounded-full mb-4 shadow-sm border border-pink-200 animate-bounce-slow">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-love-red mx-auto" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" />
+                </svg>
+            </div>
+            
+            <h2 class="text-2xl md:text-3xl text-love-pink font-medium tracking-wider uppercase mb-2">Pour la meilleure maman du monde</h2>
+            <h1 class="text-6xl md:text-8xl font-script text-transparent bg-clip-text bg-gradient-to-r from-love-dark-pink to-love-red drop-shadow-sm mb-6 leading-tight">
+                Lovette Carbonneaux
+            </h1>
+            
+            <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto italic">
+                "Il n'y a qu'une seule plus belle enfant au monde, et chaque mère l'a." <br>
+                Mais aujourd'hui, c'est la maman que l'on célèbre !
+            </p>
+        </header>
+
+        <!-- Section interactive : Le générateur de mots doux -->
+        <section class="w-full max-w-2xl mx-auto bg-white/80 backdrop-blur-md rounded-3xl p-8 shadow-xl border border-pink-100 text-center mb-20 transition-all duration-300">
+            <h3 class="font-script text-4xl text-love-dark-red mb-6">Pourquoi je t'aime ?</h3>
+            
+            <div id="message-box" class="min-h-[100px] flex items-center justify-center p-6 bg-pink-50 rounded-2xl border border-pink-200 mb-8 transition-opacity duration-300">
+                <p id="sweet-message" class="text-xl md:text-2xl font-medium text-love-dark-pink">
+                    Clique sur le cœur pour le découvrir... ❤️
+                </p>
+            </div>
+
+            <button id="love-btn" class="magic-btn text-white font-bold py-4 px-8 rounded-full shadow-lg transform hover:scale-105 active:scale-95 text-lg flex items-center justify-center mx-auto gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+                Dévoiler un secret
+            </button>
+        </section>
+
+        <!-- Section Galerie Souvenirs -->
+        <section class="w-full mb-16">
+            <h3 class="font-script text-5xl text-center text-love-red mb-12">Nos Plus Beaux Souvenirs</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-4">
+                <!-- Polaroid 1 -->
+                <div class="polaroid mx-auto w-full max-w-xs">
+                    <div class="aspect-square flex items-center justify-center border border-pink-200 overflow-hidden relative bg-pink-100">
+                        <img src="mom2.jpeg" alt="Lovette Souvenir 1" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x400/fce7f3/f472b6?text=Photo+1'; this.alt='Image non trouvée'">
+                    </div>
+                    <p class="font-script text-2xl text-center mt-4 text-gray-700">Ton plus beau sourire</p>
+                </div>
+                
+                <!-- Polaroid 2 -->
+                <div class="polaroid mx-auto w-full max-w-xs mt-8 md:mt-0">
+                    <div class="aspect-square flex items-center justify-center border border-red-100 overflow-hidden relative bg-red-50">
+                        <img src="MomBest.jpeg" alt="La meilleure maman" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x400/fee2e2/ef4444?text=Photo+2'; this.alt='Image non trouvée'">
+                    </div>
+                    <p class="font-script text-2xl text-center mt-4 text-gray-700">Un moment inoubliable</p>
+                </div>
+
+                <!-- Polaroid 3 -->
+                <div class="polaroid mx-auto w-full max-w-xs mt-8 md:mt-0">
+                    <div class="aspect-square flex items-center justify-center border border-rose-200 overflow-hidden relative bg-rose-100">
+                        <img src="mom3.jpeg" alt="Lovette Souvenir 3" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x400/ffe4e6/be185d?text=Photo+3'; this.alt='Image non trouvée'">
+                    </div>
+                    <p class="font-script text-2xl text-center mt-4 text-gray-700">Complicité</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer / Conclusion -->
+        <footer class="text-center mt-12 pb-8 border-t border-pink-200 pt-8 w-full">
+            <p class="text-2xl font-script text-love-dark-pink mb-2">Je t'aime très fort, maman !</p>
+            <p class="text-sm text-gray-500">Un petit coin de web créé spécialement pour Lovette avec plein de créativité et d'amour.</p>
+        </footer>
+
+    </div>
+
+    <!-- Script pour l'interactivité -->
+    <script>
+        // Liste de mots doux pour Lovette
+        const messages = [
+            "Pour tes câlins magiques qui guérissent tout !",
+            "Parce que ta cuisine est digne d'un grand chef étoilé.",
+            "Pour ta patience infinie (surtout avec moi !).",
+            "Parce que ton sourire illumine immédiatement ma journée.",
+            "Pour ta force et ton courage au quotidien.",
+            "Parce que tu as toujours les mots justes pour me réconforter.",
+            "Pour cette douceur incroyable que tu mets dans tout ce que tu fais.",
+            "Parce que tu es mon modèle absolu.",
+            "Simplement parce que tu es Lovette, la meilleure de toutes !",
+            "Pour tout l'amour que tu diffuses autour de toi."
+        ];
+
+        const loveBtn = document.getElementById('love-btn');
+        const messageDisplay = document.getElementById('sweet-message');
+        const messageBox = document.getElementById('message-box');
+
+        // Fonction pour créer un cœur flottant à l'écran
+        function createFloatingHeart(x, y, isClick = false) {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            
+            // Icône de cœur simple (emoji ou caractère)
+            heart.innerHTML = '❤️';
+            
+            // Taille et position aléatoires
+            const size = Math.random() * 1.5 + 0.5; // Entre 0.5rem et 2rem
+            heart.style.fontSize = `${size}rem`;
+            
+            // Nuances de rouge/rose
+            const colors = ['#ef4444', '#f472b6', '#be185d', '#e11d48', '#fda4af'];
+            heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+            if (isClick && x && y) {
+                // Si ça vient d'un clic, le cœur part du curseur
+                heart.style.left = `${x}px`;
+                // Ajuster le top pour qu'il parte du bouton et monte
+                heart.style.top = `${y}px`;
+                heart.style.bottom = 'auto'; // Écraser la règle CSS par défaut
+            } else {
+                // Sinon, part du bas de l'écran aléatoirement
+                heart.style.left = `${Math.random() * 100}vw`;
+            }
+
+            // Durée d'animation aléatoire
+            const duration = Math.random() * 3 + 4; // Entre 4 et 7 secondes
+            heart.style.animationDuration = `${duration}s`;
+
+            document.body.appendChild(heart);
+
+            // Nettoyage après l'animation
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        // Événement au clic sur le bouton magique
+        loveBtn.addEventListener('click', (e) => {
+            // Animation du texte (fade out/in)
+            messageBox.style.opacity = '0';
+            
+            setTimeout(() => {
+                // Choisir un message aléatoire (différent du précédent)
+                let newMsg;
+                do {
+                    newMsg = messages[Math.floor(Math.random() * messages.length)];
+                } while (newMsg === messageDisplay.innerText && messages.length > 1);
+                
+                messageDisplay.innerText = newMsg;
+                messageBox.style.opacity = '1';
+            }, 300);
+
+            // Explosion de cœurs autour de la souris/du bouton
+            for(let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    // Position légèrement aléatoire autour du clic
+                    const offsetX = (Math.random() - 0.5) * 60;
+                    const offsetY = (Math.random() - 0.5) * 60;
+                    createFloatingHeart(e.clientX + offsetX, e.clientY + offsetY, true);
+                }, i * 50);
+            }
+        });
+
+        // Générer des cœurs en arrière-plan régulièrement
+        setInterval(() => {
+            if (Math.random() > 0.5) { // 50% de chance de générer un cœur toutes les 800ms
+                createFloatingHeart();
+            }
+        }, 800);
+
+        // Créer quelques cœurs dès le chargement
+        for(let i=0; i<5; i++) {
+            setTimeout(createFloatingHeart, i*300);
+        }
+    </script>
+</body>
+</html>
